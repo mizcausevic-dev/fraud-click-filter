@@ -66,7 +66,7 @@ function pageFrame(title: string, description: string, activePath: string, body:
   <meta name="description" content="${escapeHtml(description)}" />
   <meta name="theme-color" content="#0A0B11" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" />
   <link rel="canonical" href="${domain}${activePath === "/" ? "/" : `${activePath}/`}" />
   <link rel="icon" type="image/svg+xml" href="${KG_FAVICON_DATA_URI}" />
   <meta property="og:type" content="website" />
@@ -211,6 +211,7 @@ export function renderOverview() {
             <h1>Which clicks should never reach attribution, CAC, or paid-efficiency reporting?</h1>
             <p class="hero-subtle">Fraud Click Filter turns low-trust traffic, click-farm bursts, and challenge-worthy sessions into one board-readable control plane before bad demand poisons dashboards or partner economics.</p>
             <div class="hero-nav">${routeNav("/")}</div>
+            <p class="hero-subtle"><strong>Sample data only.</strong> The counts below come from five modeled events. Threat-signal figures are a separate illustrative sample, not totals of those events.</p>
             <div class="stat-grid">
               <div class="stat"><label>Events tracked</label><strong>${stats.eventCount}</strong><span>Modeled traffic events currently moving through the filter lane.</span></div>
               <div class="stat"><label>Dropped</label><strong>${stats.dropped}</strong><span>Sessions blocked before they distort attribution or burn budget.</span></div>
@@ -347,6 +348,7 @@ export function renderThreatSignals() {
         <span class="eyebrow"><span class="dot"></span>Threat signals</span>
         <h1>Bad traffic should show up in revenue language, not stay buried in edge logs.</h1>
         <p class="hero-subtle">These signals translate security posture into commercial risk so Growth and RevOps can see the cost of dirty traffic immediately.</p>
+        <p class="hero-subtle"><strong>Sample data only.</strong> These three signals are a separate illustrative sample. Their clicks and spend are not totals of the five events in the filter lane.</p>
         <div class="hero-nav">${routeNav("/threat-signals")}</div>
       </div>
     </section>
