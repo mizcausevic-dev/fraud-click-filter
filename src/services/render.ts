@@ -35,7 +35,7 @@ function formatCurrency(value: number) {
 }
 
 function navLink(href: string, label: string, activePath: string) {
-  return `<a${href === activePath ? ' class="active"' : ""} href="${href}">${label}</a>`;
+  return `<a${href === activePath ? ' class="active"' : ""} href="${href === "/" ? href : `${href}/`}">${label}</a>`;
 }
 
 function routeNav(activePath: string) {
@@ -67,12 +67,12 @@ function pageFrame(title: string, description: string, activePath: string, body:
   <meta name="theme-color" content="#0A0B11" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests" />
-  <link rel="canonical" href="${domain}${activePath === "/" ? "/" : `${activePath}/`}" />
+  ${activePath === "/404.html" ? '<meta name="robots" content="noindex" />' : `<link rel="canonical" href="${domain}${activePath === "/" ? "/" : `${activePath}/`}" />`}
   <link rel="icon" type="image/svg+xml" href="${KG_FAVICON_DATA_URI}" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kinetic Gain" />
   <meta property="og:title" content="${escapeHtml(title)}" />
-  <meta property="og:url" content="${domain}${activePath === "/" ? "/" : `${activePath}/`}" />
+  ${activePath === "/404.html" ? "" : `<meta property="og:url" content="${domain}${activePath === "/" ? "/" : `${activePath}/`}" />`}
   <meta property="og:description" content="${escapeHtml(description)}" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="${escapeHtml(title)}" />
