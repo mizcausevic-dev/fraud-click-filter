@@ -424,3 +424,7 @@ export function renderDocs() {
     </section>`
   );
 }
+
+export function renderNotFound() {
+  return pageFrame("Page not found", "This page does not exist.", "/404.html", `<section><h1>Page not found</h1><p><a href="/" style="color:inherit;text-decoration:underline">Back to the overview</a></p></section>`);
+}
