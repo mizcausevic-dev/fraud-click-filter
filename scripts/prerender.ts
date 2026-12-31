@@ -4,6 +4,7 @@ import path from "node:path";
 import {
   renderDocs,
   renderFilterLane,
+  renderNotFound,
   renderOverview,
   renderThreatSignals,
   renderVerification
@@ -30,6 +31,7 @@ async function main() {
   await writeFile(path.join(site, "threat-signals", "index.html"), renderThreatSignals());
   await writeFile(path.join(site, "verification", "index.html"), renderVerification());
   await writeFile(path.join(site, "docs", "index.html"), renderDocs());
+  await writeFile(path.join(site, "404.html"), renderNotFound());
 
   await writeJson("api/dashboard/summary/index.json", summary());
   await writeJson("api/filter-lane/index.json", filterLane());
